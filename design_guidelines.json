@@ -1,0 +1,194 @@
+{
+  "typography": {
+    "font_family_heading": "Plus Jakarta Sans Variable, sans-serif",
+    "font_family_body": "Plus Jakarta Sans Variable, sans-serif",
+    "font_family_mono": "IBM Plex Mono, monospace",
+    "import_statement": "@import \"@fontsource-variable/plus-jakarta-sans\";\n@import \"@fontsource/ibm-plex-mono\";",
+    "scale_px": {
+      "display": 56,
+      "h1": 40,
+      "h2": 30,
+      "h3": 22,
+      "body": 16,
+      "caption": 14
+    },
+    "rules": {
+      "headings": "font-bold tracking-tight text-slate-900 dark:text-slate-100",
+      "labels": "text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400",
+      "mono_numbers": "font-mono font-medium tracking-tight text-slate-800 dark:text-slate-200"
+    }
+  },
+  "colors": {
+    "archetype": "SWISS & HIGH-CONTRAST + MODERN OPERATIONAL CRM",
+    "accent": "#0284C7",
+    "on_accent": "#FFFFFF",
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#F8FAFC",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#475569",
+        "roles": {
+          "link": "#0284C7",
+          "error": "#DC2626",
+          "success": "#16A34A",
+          "warning": "#D97706"
+        }
+      },
+      {
+        "name": "card_and_panel",
+        "kind": "solid",
+        "bg": "#FFFFFF",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#475569",
+        "roles": {
+          "link": "#0284C7",
+          "border": "#E2E8F0",
+          "error": "#DC2626",
+          "success": "#16A34A"
+        }
+      },
+      {
+        "name": "dark_page",
+        "kind": "solid",
+        "bg": "#0B0F17",
+        "on_bg": "#F1F5F9",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "link": "#38BDF8",
+          "error": "#F87171",
+          "success": "#4ADE80",
+          "warning": "#FBBF24"
+        }
+      },
+      {
+        "name": "dark_card_and_panel",
+        "kind": "solid",
+        "bg": "#131B2A",
+        "on_bg": "#F8FAFC",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "link": "#38BDF8",
+          "border": "#1E293B",
+          "error": "#F87171",
+          "success": "#4ADE80"
+        }
+      },
+      {
+        "name": "nav_mobile_dock",
+        "kind": "glass",
+        "contrast_against": "#FFFFFF",
+        "guarantee": "backdrop-blur-xl bg-white/90 dark:bg-slate-900/90 border-t border-slate-200/80 dark:border-slate-800",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#64748B"
+      },
+      {
+        "name": "warning_badge_expiring",
+        "kind": "solid",
+        "bg": "#FEF3C7",
+        "on_bg": "#92400E",
+        "on_bg_muted": "#B45309"
+      },
+      {
+        "name": "expired_badge",
+        "kind": "solid",
+        "bg": "#FEE2E2",
+        "on_bg": "#991B1B",
+        "on_bg_muted": "#B91C1C"
+      },
+      {
+        "name": "active_badge",
+        "kind": "solid",
+        "bg": "#DCFCE7",
+        "on_bg": "#166534",
+        "on_bg_muted": "#15803D"
+      },
+      {
+        "name": "speech_mic_pulse",
+        "kind": "solid",
+        "bg": "#EF4444",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#FEE2E2"
+      }
+    ]
+  },
+  "entry_surfaces": {
+    "/": "split layout desktop (responsive sidebar + clean client grid view) / mobile top search bar + touch client list + floating action button",
+    "/clients": "quick-filter header + segmented active/archived counts + fast touch card rows with phone/email quick-actions",
+    "/clients/:id": "sticky client header with phone/email dialer + prominent tabs (Offerte, Note) + touch dictation bar",
+    "/scadenze": "urgent alert banner + list of expiring & expired commercial quotes sorted by deadline urgency + PDF preview trigger",
+    "/team": "admin settings panel + team members table with live permission toggle switches + expiry warning threshold slider",
+    "/login": "minimal high-contrast centered card with email/password auth, role preview chips, and quick demo switcher"
+  },
+  "layout_and_navigation": {
+    "philosophy": "Mobile-first PWA operational CRM with desktop workspace optimization",
+    "mobile": {
+      "bottom_dock": "Fixed bottom navigation dock with 4 touch-friendly tabs: Clienti (/clients), Scadenze (/scadenze), Nuovo (+ FAB trigger), Impostazioni/Team (/team)",
+      "touch_targets": "Minimum 44x44px for every button, row click, voice trigger, and action icon",
+      "header": "Clean 56px top bar with brand mark, offline/online live sync indicator pill, and quick user switch"
+    },
+    "desktop": {
+      "sidebar": "Left fixed 260px sleek sidebar with company name, sync status, main links with count badges, and current active user role banner",
+      "content_area": "Max width 1440px with generous p-6 to p-8 padding and high-density responsive bento grid"
+    }
+  },
+  "component_specifications": {
+    "voice_dictation_button": {
+      "description": "Large touch-friendly Web Speech API dictation button inside Client Notes tab. Pulsing red wave when recording with live interim transcript and automatic stop.",
+      "states": ["idle (slate/blue)", "listening (animated red pulse ring)", "unsupported_fallback (manual text entry always available)"]
+    },
+    "pdf_uploader": {
+      "description": "Touch & desktop friendly PDF drag-drop & file picker supporting camera/gallery/files with instant preview modal, page count, and download link.",
+      "accepted_formats": ["application/pdf", ".pdf"]
+    },
+    "expiry_warning_badge": {
+      "description": "Calculates remaining days until offer expiration against configurable Admin threshold (e.g. 7 or 15 days). Badges: 'In Scadenza (X gg)', 'Scaduta', 'Attiva'.",
+      "visual": "Color coded pills with Lucide AlertTriangle and Clock icons."
+    },
+    "permission_matrix_toggles": {
+      "description": "Interactive switches per user (Admin vs Collaboratore) controlling: can_delete_clients, can_manage_team, can_edit_offers, can_export_data.",
+      "realtime_feedback": "Instant toast notification upon toggle change with persistent state update."
+    },
+    "live_sync_indicator": {
+      "description": "Header status pill displaying 'Sincronizzato in tempo reale' (green dot), 'Aggiornamento...' (blue pulse) or 'Non in linea' (amber warning)."
+    }
+  },
+  "motion": {
+    "page_transitions": "Subtle opacity and vertical slide (y: 6px, duration: 0.2s)",
+    "dialogs_and_sheets": "Spring eased slide-up on mobile, crisp zoom-in (0.95 -> 1.0) on desktop",
+    "voice_pulse": "CSS keyframe pulse animation with 2 nested expanding rings"
+  },
+  "accessibility": {
+    "wcag_compliance": "WCAG AA with minimum 4.5:1 contrast for all text against light and dark backgrounds",
+    "speech_to_text": "Visual feedback and live text field synchronization so speech is editable at any point",
+    "screen_readers": "aria-live regions for speech transcription and sync status updates"
+  },
+  "testing_attributes": {
+    "rules": "All interactive elements (buttons, inputs, tabs, modal triggers, delete buttons, role switches) MUST include kebab-case data-testid attributes",
+    "examples": [
+      "data-testid=\"search-client-input\"",
+      "data-testid=\"add-client-button\"",
+      "data-testid=\"client-card-item\"",
+      "data-testid=\"delete-client-button\"",
+      "data-testid=\"tab-offerte\"",
+      "data-testid=\"tab-note\"",
+      "data-testid=\"start-voice-dictation-button\"",
+      "data-testid=\"save-note-button\"",
+      "data-testid=\"add-offer-button\"",
+      "data-testid=\"offer-pdf-upload-input\"",
+      "data-testid=\"expiring-offers-nav-link\"",
+      "data-testid=\"team-permission-toggle\"",
+      "data-testid=\"expiry-days-setting-input\""
+    ]
+  },
+  "instructions_to_main_agent": [
+    "1. Implement a complete Italian CRM named 'SynchroCRM' or 'Velox CRM' with full mobile-first responsive layout (desktop sidebar + mobile bottom dock).",
+    "2. Setup robust role & permission management: Admin (full access + delete clients + manage team & settings) vs Collaboratore (insert notes, add offers, view clients). Include simulated quick-role switcher or login toggle so both roles can be tested instantly.",
+    "3. Implement Speech-to-Text Voice Dictation using window.webkitSpeechRecognition / SpeechRecognition with clear Italian ('it-IT') language recognition, visual pulsing record animation, and live transcript append.",
+    "4. Implement Client details with tabs for 'Offerte' (commercial proposals with PDF upload, file size, dates, status, expiry calculation) and 'Note' (chronological note stream with author name, time, voice transcript tag).",
+    "5. Implement dedicated 'Scadenze' (Expiring Quotes) screen that filters offers within the configured expiration threshold (default: 7 days) and expired ones with quick call/email and view shortcuts.",
+    "6. Include complete Italian seed data (e.g., Rossi Impianti Srl, Studio Legale Bianchi, Meccanica Lombarda, Nexus Tech) with sample PDF attachments, detailed notes, and realistic expiring offers.",
+    "7. Implement PWA manifest / installable metadata in index.html and modern visual polish (Plus Jakarta Sans, subtle borders, high contrast data badges, live sync indicator)."
+  ]
+}

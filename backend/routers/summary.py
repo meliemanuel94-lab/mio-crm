@@ -6,7 +6,12 @@ import uuid
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import StreamingResponse
-from emergentintegrations.llm.chat import LlmChat, StreamDone, TextDelta, UserMessage
+try:
+    from emergentintegrations.llm.chat import LlmChat, StreamDone, TextDelta, UserMessage
+    EMERGENT_AVAILABLE = True
+except ImportError:
+    LlmChat = StreamDone = TextDelta = UserMessage = None
+    EMERGENT_AVAILABLE = False
 
 from lib.db import db
 from lib.members import active_member
